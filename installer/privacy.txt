@@ -1,0 +1,7 @@
+Privacy and disclaimer
+
+Winamp Music Presence is an UNOFFICIAL plug-in. It is not affiliated with or endorsed by Winamp, Discord, Shazam, Apple, SongRec, MusicBrainz or Deezer.
+
+This software was generated with ChatGPT and is provided as is, without warranties. Bugs, data loss, privacy incidents or reduced performance are possible. The distributor does not promise that the software is secure or error-free. To the extent permitted by applicable law, the distributor disclaims liability for losses arising from use. This notice does not transfer legal responsibility to ChatGPT or OpenAI, or limit rights that cannot lawfully be waived.
+
+The plug-in sends playback information to Discord. Online artwork lookup sends song, artist and album metadata to music services. Optional SongRec recognition sends audio-derived fingerprints to the Shazam recognition service using its unofficial interface. If the first lookup returns no match, the plug-in may create short, temporary local PCM audio clips in its AppData folder for SongRec retries. Clips are deleted after use; a crash or file lock may leave a temporary clip until plug-in removal. The plug-in does not upload music files or embedded cover images, or include telemetry. Services may receive your IP address and process requests under their own privacy policies. SongRec is separate software with its own terms. Settings, optional cache and diagnostic logs are stored locally.
