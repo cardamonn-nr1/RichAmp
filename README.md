@@ -19,7 +19,7 @@ RichAmp is an unofficial native Windows plug-in that displays the music you are 
 
 ## Requirements
 
-- Windows with 32-bit Winamp (the plug-in DLL is x86).
+- Classic Winamp desktop player on 64-bit Windows.
 - Discord desktop application with activity sharing enabled.
 - Internet access for optional online recognition and artwork lookup.
 - SongRec is optional; the setup can download its upstream x64 Windows installer. Windows Media Foundation is used for supported local audio retry clips.
@@ -32,8 +32,6 @@ RichAmp is an unofficial native Windows plug-in that displays the music you are 
 4. Open Discord desktop and Winamp.
 5. In Winamp, go to **Ctrl+P → Plug-ins → General Purpose → Winamp Music Presence 2.12 → Configure selected plug-in**.
 6. Configure your preferences and click **Apply**.
-
-The existing installer, DLL, settings paths and in-app labels retain the original Winamp Music Presence name for compatibility. RichAmp is the public project name.
 
 The installer is unsigned, so Windows may display a publisher warning. Only download releases from this repository.
 
