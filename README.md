@@ -2,7 +2,7 @@
 
 **Discord Rich Presence for Winamp**
 
-RichAmp is an unofficial native Windows plug-in that displays the music you are listening to in Winamp on your Discord profile. It supports album artwork, optional audio fingerprinting, playback timers and customizable file details.
+RichAmp is an unofficial native Windows plug-in that adds discord RPC to Winamp. It supports album artwork, optional audio fingerprinting, playback timers and customizable file details.
 
 [**Download the latest release**](../../releases/latest) · [Documentation](DOCUMENTATION.md) · [Privacy notice](installer/privacy.txt)
 
