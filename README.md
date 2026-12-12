@@ -1,10 +1,25 @@
 # RichAmp
 
+[![GitHub stars](https://img.shields.io/github/stars/CrazyIans/RichAmp?style=flat&logo=github&label=Stars)](https://github.com/CrazyIans/RichAmp/stargazers) ![Discord server: WIP](https://img.shields.io/badge/Discord-WIP-5865F2?style=flat&logo=discord&logoColor=white) ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat)
+
 **Discord Rich Presence for Winamp**
 
 RichAmp is an unofficial native Windows plug-in that adds Discord RPC to Winamp. It supports album artwork, optional audio fingerprinting, playback timers and customizable file details.
 
 [Download the latest release](../../releases/latest) · [Report an issue](../../issues) · [Privacy notice](installer/privacy.txt)
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/presence.png" width="454" alt="Winamp playing Get Lucky with Discord listening activity, album artwork, FLAC, 88.2 kHz, 2934 kbps and stereo information">
+</p>
+
+<p align="center"><em>Listening activity with artwork, playback progress and technical audio details.</em></p>
+
+| Minimal playback display | Paused playback |
+| :---: | :---: |
+| <img src="screenshots/minimal-presence.png" width="400" alt="Minimal playback display with sample rate and bitrate"> | <img src="screenshots/paused-presence.png" width="400" alt="Paused playback with an elapsed pause timer and custom separators"> |
+| Select which file details appear in Discord. | Display a paused label, elapsed pause timer and custom separators. |
 
 ## Features
 
@@ -35,6 +50,10 @@ For manual installation, close Winamp and copy the standalone DLL into its `Plug
 The installer is unsigned.
 
 ## Configuration
+
+<p align="center">
+  <img src="screenshots/settings.png" width="821" alt="RichAmp configuration dialog showing all settings">
+</p>
 
 ### General
 
@@ -148,3 +167,9 @@ When reporting a bug, include the RichAmp and Winamp versions, Windows version, 
 ## Disclaimer
 
 RichAmp is an independent, unofficial project developed with assistance from ChatGPT. It is not affiliated with Winamp, Discord or the third-party services it uses. The software is provided as is, without warranties. Third-party components retain their respective licenses.
+
+## About the project
+
+I started RichAmp to bring a more customizable Discord Rich Presence experience to Winamp. The project was developed iteratively with ChatGPT, with the goal of improving artwork retrieval, playback behavior and control over the information displayed in Discord.
+
+<!-- Personal background, development story and acknowledgements can be added here. -->
