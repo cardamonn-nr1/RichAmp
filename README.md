@@ -2,67 +2,149 @@
 
 **Discord Rich Presence for Winamp**
 
-RichAmp is an unofficial native Windows plug-in that adds discord RPC to Winamp. It supports album artwork, optional audio fingerprinting, playback timers and customizable file details.
+RichAmp is an unofficial native Windows plug-in that adds Discord RPC to Winamp. It supports album artwork, optional audio fingerprinting, playback timers and customizable file details.
 
-[**Download the latest release**](../../releases/latest) · [Documentation](DOCUMENTATION.md) · [Privacy notice](installer/privacy.txt)
+[Download the latest release](../../releases/latest) · [Report an issue](../../issues) · [Privacy notice](installer/privacy.txt)
 
 ## Features
 
-- Song title, artist, album artwork and playback progress in Discord.
-- Optional SongRec audio fingerprinting, including local sample retries when recognition fails.
-- MusicBrainz, Cover Art Archive and Deezer catalogue lookups. Combined mode gives SongRec priority and uses catalogue data as a fallback.
-- Configurable file type, bitrate, sample rate, channels and separator, with a master file-details switch.
-- Three pause modes and a separate toggle for the Paused label.
-- Native Winamp settings panel with an Apply button and local recognition caching.
-- NSIS installer with optional SongRec setup, version-aware updates and a plugin-only uninstaller.
-- No API keys required for default use.
+- Discord listening activity with track title, artist, artwork and playback progress.
+- Metadata and artwork retrieval through MusicBrainz, Cover Art Archive and Deezer.
+- Optional audio fingerprinting through SongRec, with additional recognition attempts using different sections of a track.
+- Configurable playback and pause behavior.
+- Individual controls for audio format, sample rate, bitrate and channels.
+- Custom Discord application identity and fallback artwork.
+- Persistent recognition caching.
 
 ## Requirements
 
 - Classic Winamp desktop player on 64-bit Windows.
-- Discord desktop application with activity sharing enabled.
-- Internet access for optional online recognition and artwork lookup.
-- SongRec is optional; the setup can download its upstream x64 Windows installer. Windows Media Foundation is used for supported local audio retry clips.
+- Discord desktop with activity sharing enabled.
+- Internet access for online recognition and artwork lookup.
+- [SongRec](https://github.com/marin-m/SongRec) (optional).
 
 ## Installation
 
-1. Close Winamp.
-2. Open the [latest release](../../releases/latest) and download `WinampMusicPresence-Setup-v2.12.exe`.
-3. Run the setup, select your Winamp directory, read the privacy notice and choose whether to install SongRec.
-4. Open Discord desktop and Winamp.
-5. In Winamp, go to **Ctrl+P → Plug-ins → General Purpose → Winamp Music Presence 2.12 → Configure selected plug-in**.
-6. Configure your preferences and click **Apply**.
+1. Close Winamp and download the installer from [Releases](../../releases).
+2. Run the installer and select your Winamp directory. SongRec can be installed optionally during setup.
+3. Start Winamp and Discord.
+4. Open **Preferences (Ctrl+P) → Plug-ins → General Purpose → Winamp Music Presence → Configure selected plug-in**.
 
-The installer is unsigned, so Windows may display a publisher warning. Only download releases from this repository.
+For manual installation, close Winamp and copy the standalone DLL into its `Plugins` directory under the filename `gen_WinampMusicPresence.dll`. Restart Winamp afterwards.
 
-## Updates and removal
+The installer is unsigned.
 
-Run a newer RichAmp installer to update a recognized older version while keeping settings and cache. Running the same version opens uninstall mode. Unknown, modified or newer plug-in DLLs are not automatically replaced or removed.
+## Configuration
 
-You can also uninstall through **Windows Settings → Apps → Installed apps → Winamp Music Presence (Unofficial)**. The uninstaller targets this plug-in and its known local data, not Winamp itself. SongRec removal is optional and is subject to additional safety checks. Back up your Winamp installation before testing removal; live installer/uninstaller coverage is limited.
+### General
+
+| Setting | Description |
+| --- | --- |
+| Enable Rich Presence | Enables or disables the Discord activity. |
+| Use custom Discord Application ID | Uses a custom Discord application instead of the built-in identity. |
+| Application ID | Public application ID from the Discord Developer Portal. Do not enter a bot token or client secret. |
+| Status display | Selects whether the activity is displayed as the current song title or Winamp in Discord's member list, where supported. |
+
+### Playback
+
+| Setting | Description |
+| --- | --- |
+| Show timestamps | Enables playback and pause timestamps. |
+| Show paused activity | Keeps the listening activity visible during paused playback, subject to the selected pause mode. Disable to clear the activity whenever playback is paused. |
+| Pause mode | Controls how paused playback is represented. |
+
+Available pause modes:
+
+- **Hide activity** — clears the listening activity while paused.
+- **Elapsed pause timer** — displays the time elapsed since playback was paused.
+- **Playback progress bar** — retains playback position using periodic timestamp corrections. Discord continues to advance its own timers between corrections, so the progress bar is not perfectly static.
+
+### Artwork and recognition
+
+| Setting | Description |
+| --- | --- |
+| Online artwork lookup | Enables artwork retrieval and catalogue lookup. Audio fingerprinting can still identify a track when this option is disabled. |
+| Fallback image | Discord application asset key or public HTTPS image URL to use when track artwork is unavailable. Leave empty to omit fallback artwork. |
+| Recognition provider | Selects the metadata and fingerprinting strategy described below. |
+| Persistent cache | Stores successful fingerprint recognition results locally for up to 30 days, allowing previously identified tracks to be recognized without repeating the lookup. |
+| SongRec executable | Path to the installed `songrec.exe`. Required for SongRec-based recognition unless automatically detected. |
+| Browse... | Opens a file picker to select the SongRec executable. |
+
+#### Recognition providers
+
+| Mode | Behavior |
+| --- | --- |
+| MusicBrainz only | Searches MusicBrainz using track metadata and retrieves artwork from Cover Art Archive. |
+| SongRec only | Identifies tracks by audio fingerprinting and uses the returned artwork when enabled. Does not use catalogue fallback. |
+| Combined | Prioritizes SongRec recognition and artwork. Uses MusicBrainz and Deezer when recognition fails or artwork is unavailable. |
+| MusicBrainz + Deezer | Uses catalogue-based metadata and artwork lookup without audio fingerprinting. |
+
+Recognition accuracy and artwork availability depend on the selected providers and their catalogues. Remixes, samples and mislabeled tracks may produce incorrect matches.
+
+### File details
+
+| Setting | Description |
+| --- | --- |
+| Show file details | Master switch for technical audio information. Individual preferences are retained when disabled. |
+| File type | Displays the audio file format. |
+| Sample rate | Displays the sample rate in kHz. |
+| Bitrate | Displays the bitrate in kbps. |
+| Channels | Displays the channel configuration, such as Mono or Stereo. |
+| Details separator | Sets the separator between displayed details. Defaults to `|`; surrounding spaces are added automatically. |
+| Show "Paused" label | Controls the Paused label independently of file details and pause timer behavior. |
+
+For example, with all file details enabled and `/` as the separator:
+
+```text
+FLAC / 44.1 kHz / 1411 kbps / Stereo
+```
+
+Unavailable file details are omitted.
+
+### Configuration and diagnostics
+
+| Setting | Description |
+| --- | --- |
+| Diagnostic logging | Enables a local diagnostic log at `%TEMP%\WinampMusicPresence.log`. Track names, file paths and application IDs are excluded by design. |
+| Configuration file | Displays the location of the active INI file. |
+| Import Plugins INI... | Loads settings from an older INI in the Winamp Plugins directory, if present. Click Apply to save them. |
+| Apply | Saves and applies changes without closing the configuration dialog. |
+| Close | Closes the dialog and discards changes made since the last Apply. |
+
+The active configuration is stored at:
+
+```text
+%LOCALAPPDATA%\WinampMusicPresence\WinampMusicPresence.ini
+```
+
+## Updates and uninstallation
+
+Run a newer release installer to upgrade an existing recognized version. Settings and cached recognition results are preserved.
+
+To uninstall, run the installer for the currently installed version or remove **Winamp Music Presence (Unofficial)** through Windows Installed Apps. The uninstaller removes the plug-in and its associated local data. SongRec removal is optional.
+
+Manually installed copies can be removed by closing Winamp and deleting `gen_WinampMusicPresence.dll` from its Plugins directory.
 
 ## Privacy
 
-RichAmp sends playback information to Discord and, when enabled, relevant metadata to online music services. SongRec generates audio fingerprints for recognition using its underlying Shazam service. Short local retry clips may be generated, but RichAmp does not upload music files or embedded cover images and has no telemetry. External providers may receive your IP address. See the [complete privacy notice](installer/privacy.txt) for details.
+RichAmp communicates with the local Discord client through IPC. Online catalogue lookups submit relevant track metadata to MusicBrainz and Deezer, and request artwork from Cover Art Archive and other applicable image hosts. Optional SongRec recognition sends audio-derived fingerprints to its underlying recognition service.
 
-## Source and development
+RichAmp does not implement telemetry or upload audio files or embedded cover images. Additional recognition attempts may generate temporary audio clips locally; these are deleted after use. Settings, recognition cache and diagnostic logs are stored locally.
 
-The plug-in is written in native C. The repository includes the NSIS installer project, build scripts, regression tests and third-party notices.
+See the [privacy notice](installer/privacy.txt) for further details.
 
-- [`src/`](src/) — plug-in code
-- [`installer/`](installer/) — NSIS setup and maintenance helper
-- [`tests/`](tests/) — portable regression tests
-- [`tools/`](tools/) — cross-compilation tools
-- [`DOCUMENTATION.md`](DOCUMENTATION.md) — technical details, build instructions and test limitations
+## Development
 
-The v2.12 binaries were cross-compiled and tested with mocked Windows APIs. Full end-to-end Windows testing and recognition accuracy benchmarking were not performed as part of the automated build. The maintainer has reported successful playback/recognition behavior in v2.12.
+RichAmp is written in native C and uses the Winamp general-purpose plug-in interface and Discord IPC. The Windows configuration dialog uses native Win32 controls.
+
+Build the x86 DLL with `build-windows.cmd` from an x86 Visual Studio developer command prompt with LLVM installed, or run `python3 tools/build-cross.py` on Linux with Clang, LLD and GNU binutils.
+
+Run the portable regression tests with `python3 tests/run.py`. These cover metadata handling, provider selection, playback state, configuration and recognition retry logic; live Windows behavior is tested separately.
 
 ## Issues
 
-Use the repository's Issues tab to report bugs or suggest features. Include the Winamp version, RichAmp version, Windows version, selected recognition mode and steps to reproduce. Do not post personal paths, account tokens or sensitive information.
+When reporting a bug, include the RichAmp and Winamp versions, Windows version, relevant settings and steps to reproduce it. Attach diagnostic logs when relevant, after reviewing them for sensitive information.
 
-## Disclaimer and licensing
+## Disclaimer
 
-RichAmp is an **unofficial** project built with ChatGPT. It is not affiliated with or endorsed by Winamp, Discord or the third-party recognition and music services. It is provided as is, without warranties. See the [privacy notice](installer/privacy.txt) and [NSIS third-party notices](installer/NSIS-third-party-notices.txt).
-
-A project license has not yet been selected. Third-party components retain their own licenses.
+RichAmp is an independent, unofficial project developed with assistance from ChatGPT. It is not affiliated with Winamp, Discord or the third-party services it uses. The software is provided as is, without warranties. Third-party components retain their respective licenses.
