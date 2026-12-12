@@ -1,6 +1,6 @@
 # RichAmp
 
-[![GitHub stars](https://img.shields.io/github/stars/cardamonn-nr1/RichAmp?style=flat&logo=github&label=Stars)](https://github.com/cardamonn-nr1/RichAmp/stargazers) ![Discord server: WIP](https://img.shields.io/badge/Discord-WIP-5865F2?style=flat&logo=discord&logoColor=white) ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat) [![Latest release](https://img.shields.io/github/v/release/cardamonn-nr1/RichAmp?style=flat&label=Release)](https://github.com/cardamonn-nr1/RichAmp/releases/latest) [![Downloads](https://img.shields.io/github/downloads/cardamonn-nr1/RichAmp/total?style=flat&label=Downloads)](https://github.com/cardamonn-nr1/RichAmp/releases)
+[![GitHub stars](https://img.shields.io/github/stars/cardamonn-nr1/RichAmp?style=flat&logo=github&label=Stars&cacheSeconds=300&v=2)](https://github.com/cardamonn-nr1/RichAmp/stargazers) ![Discord server: WIP](https://img.shields.io/badge/Discord-WIP-5865F2?style=flat&logo=discord&logoColor=white) ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat) [![Latest release](https://img.shields.io/github/v/release/cardamonn-nr1/RichAmp?style=flat&label=Release&cacheSeconds=300&v=2)](https://github.com/cardamonn-nr1/RichAmp/releases/latest) [![Downloads](https://img.shields.io/github/downloads/cardamonn-nr1/RichAmp/total?style=flat&label=Downloads&cacheSeconds=300&v=2)](https://github.com/cardamonn-nr1/RichAmp/releases)
 
 **Discord Rich Presence for Winamp**
 
