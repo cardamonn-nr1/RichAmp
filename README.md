@@ -1,12 +1,12 @@
 # RichAmp
 
-[![GitHub stars](https://img.shields.io/github/stars/CrazyIans/RichAmp?style=flat&logo=github&label=Stars)](https://github.com/CrazyIans/RichAmp/stargazers) ![Discord server: WIP](https://img.shields.io/badge/Discord-WIP-5865F2?style=flat&logo=discord&logoColor=white) ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat)
+[![GitHub stars](https://img.shields.io/github/stars/cardamonn-nr1/RichAmp?style=flat&logo=github&label=Stars)](https://github.com/cardamonn-nr1/RichAmp/stargazers) ![Discord server: WIP](https://img.shields.io/badge/Discord-WIP-5865F2?style=flat&logo=discord&logoColor=white) ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat) [![Latest release](https://img.shields.io/github/v/release/cardamonn-nr1/RichAmp?style=flat&label=Release)](https://github.com/cardamonn-nr1/RichAmp/releases/latest) [![Downloads](https://img.shields.io/github/downloads/cardamonn-nr1/RichAmp/total?style=flat&label=Downloads)](https://github.com/cardamonn-nr1/RichAmp/releases)
 
 **Discord Rich Presence for Winamp**
 
 RichAmp is an unofficial native Windows plug-in that adds Discord RPC to Winamp. It supports album artwork, optional audio fingerprinting, playback timers and customizable file details.
 
-[Download the latest release](../../releases/latest) · [Report an issue](../../issues) · [Privacy notice](installer/privacy.txt)
+[Download the latest release](https://github.com/cardamonn-nr1/RichAmp/releases/latest) · [Report an issue](https://github.com/cardamonn-nr1/RichAmp/issues) · [Privacy notice](installer/privacy.txt)
 
 ## Screenshots
 
@@ -40,7 +40,7 @@ RichAmp is an unofficial native Windows plug-in that adds Discord RPC to Winamp.
 
 ## Installation
 
-1. Close Winamp and download the installer from [Releases](../../releases).
+1. Close Winamp and download the installer from [Releases](https://github.com/cardamonn-nr1/RichAmp/releases).
 2. Run the installer and select your Winamp directory. SongRec can be installed optionally during setup.
 3. Start Winamp and Discord.
 4. Open **Preferences (Ctrl+P) → Plug-ins → General Purpose → Winamp Music Presence → Configure selected plug-in**.
