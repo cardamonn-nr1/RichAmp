@@ -1,0 +1,5 @@
+PASS: NSIS exact-path deletion allowlist, current-user registration, optional SongRec sections
+PASS: exact v2.12 DLL is embedded in maintenance helper: 4280d13a2c81c3f1334f2a9b10b7e6157a845feab102734218e4bb02d2f0198f
+PASS: x86 PE with NSIS first-header signature
+PASS: actual makensis build reports generated uninstaller, Modern UI pages and LZMA compression
+Installer SHA-256: 124f40b920c434591cf6041039d6e11db1bb02fcea03a2b62d812f62ebe2549f

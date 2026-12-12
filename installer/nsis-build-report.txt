@@ -1,0 +1,651 @@
+MakeNSIS v3.11-1 - Copyright 1999-2025 Contributors
+See the file COPYING for license details.
+Credits can be found in the Users Manual.
+
+Changing directory to: "/mnt/data/wmp212/installer"
+
+Processing script file: "setup.nsi" (UTF8)
+Processing default plugins: "/tmp/nsis29/usr/share/nsis/Plugins/x86-unicode/*.dll"
+ + AdvSplash::show
+ + Banner::destroy
+ + Banner::getWindow
+ + Banner::show
+ + BgImage::AddImage
+ + BgImage::AddText
+ + BgImage::Clear
+ + BgImage::Destroy
+ + BgImage::Redraw
+ + BgImage::SetBg
+ + BgImage::SetReturn
+ + BgImage::Sound
+ + Dialer::AttemptConnect
+ + Dialer::AutodialHangup
+ + Dialer::AutodialOnline
+ + Dialer::AutodialUnattended
+ + Dialer::GetConnectedState
+ + InstallOptions::dialog
+ + InstallOptions::initDialog
+ + InstallOptions::make_unicode
+ + InstallOptions::show
+ + LangDLL::LangDialog
+ + Math::Script
+ + NSISdl::download
+ + NSISdl::download_quiet
+ + Splash::show
+ + StartMenu::Init
+ + StartMenu::Select
+ + StartMenu::Show
+ + System::Alloc
+ + System::Call
+ + System::Copy
+ + System::Free
+ + System::Get
+ + System::Int64Op
+ + System::Store
+ + System::StrAlloc
+ + TypeLib::GetLibVersion
+ + TypeLib::Register
+ + TypeLib::UnRegister
+ + UserInfo::GetAccountType
+ + UserInfo::GetName
+ + UserInfo::GetOriginalAccountType
+ + VPatch::GetFileCRC32
+ + VPatch::GetFileMD5
+ + VPatch::vpatchfile
+ + nsDialogs::Create
+ + nsDialogs::CreateControl
+ + nsDialogs::CreateItem
+ + nsDialogs::CreateTimer
+ + nsDialogs::GetUserData
+ + nsDialogs::KillTimer
+ + nsDialogs::OnBack
+ + nsDialogs::OnChange
+ + nsDialogs::OnClick
+ + nsDialogs::OnNotify
+ + nsDialogs::SelectFileDialog
+ + nsDialogs::SelectFolderDialog
+ + nsDialogs::SetRTL
+ + nsDialogs::SetUserData
+ + nsDialogs::Show
+ + nsExec::Exec
+ + nsExec::ExecToLog
+ + nsExec::ExecToStack
+
+Unicode: true
+Processing default plugins: "/tmp/nsis29/usr/share/nsis/Plugins/x86-unicode/*.dll"
+
+!include: "/tmp/nsis29/usr/share/nsis/Include/MUI2.nsh" (UTF8)
+!include: "/tmp/nsis29/usr/share/nsis/Contrib/Modern UI 2/MUI2.nsh" (UTF8)
+NSIS Modern User Interface version 2.1 - Copyright 2002-2025 Joost Verburg (/tmp/nsis29/usr/share/nsis/Contrib/Modern UI 2/MUI2.nsh:14)
+!include: closed: "/tmp/nsis29/usr/share/nsis/Contrib/Modern UI 2/MUI2.nsh"
+!include: closed: "/tmp/nsis29/usr/share/nsis/Include/MUI2.nsh"
+!include: "/tmp/nsis29/usr/share/nsis/Include/LogicLib.nsh" (UTF8)
+!include: closed: "/tmp/nsis29/usr/share/nsis/Include/LogicLib.nsh"
+!include: "/tmp/nsis29/usr/share/nsis/Include/Sections.nsh" (UTF8)
+!include: closed: "/tmp/nsis29/usr/share/nsis/Include/Sections.nsh"
+!include: "/tmp/nsis29/usr/share/nsis/Include/WinMessages.nsh" (UTF8)
+!include: closed: "/tmp/nsis29/usr/share/nsis/Include/WinMessages.nsh"
+!include: "/tmp/nsis29/usr/share/nsis/Include/x64.nsh" (UTF8)
+!define: "___X64__NSH___"=""
+!include: "/tmp/nsis29/usr/share/nsis/Include/LogicLib.nsh" (UTF8)
+!include: closed: "/tmp/nsis29/usr/share/nsis/Include/LogicLib.nsh"
+!define: "IsWow64"=""" IsWow64 """
+!define: "RunningX64"=""" RunningX64 """
+!define: "GetNativeMachineArchitecture"="!insertmacro GetNativeMachineArchitecture "
+!define: "IsNativeMachineArchitecture"=""" IsNativeMachineArchitecture "
+!define: "IsNativeIA32"=""" IsNativeMachineArchitecture  332"
+!define: "IsNativeAMD64"=""" IsNativeMachineArchitecture  34404"
+!define: "IsNativeARM64"=""" IsNativeMachineArchitecture  43620"
+!define: "DisableX64FSRedirection"="!insertmacro DisableX64FSRedirection"
+!define: "EnableX64FSRedirection"="!insertmacro EnableX64FSRedirection"
+!include: closed: "/tmp/nsis29/usr/share/nsis/Include/x64.nsh"
+!include: "/tmp/nsis29/usr/share/nsis/Include/FileFunc.nsh" (UTF8)
+!include: closed: "/tmp/nsis29/usr/share/nsis/Include/FileFunc.nsh"
+Name: "Winamp Music Presence"
+OutFile: "WinampMusicPresence-Setup-NSIS-v2.12.exe"
+InstallDir: "$PROGRAMFILES32\Winamp"
+SetCompressor: /SOLID lzma
+ShowInstDetails: show
+ShowUninstDetails: show
+BrandingText: "Winamp Music Presence - UNOFFICIAL"
+VIAddVersionKey: "ProductName" "Winamp Music Presence (Unofficial)"
+VIAddVersionKey: "FileDescription" "Winamp Music Presence Setup"
+VIAddVersionKey: "FileVersion" "2.12.0.0"
+VIAddVersionKey: "ProductVersion" "2.12"
+VIAddVersionKey: "LegalCopyright" "Unofficial community project"
+!define: "APPKEY"="Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence"
+!define: "MAINTDIR"="$LOCALAPPDATA\WinampMusicPresenceSetup"
+!define: "BUNDLED"="212"
+Var: "Version"
+Var: "VersionArg"
+Var: "Optional"
+Var: "Result"
+Var: "RegisteredRoot"
+Var: "Probe"
+Var: "ModeText"
+!define: "MUI_ABORTWARNING"=""
+!define: "MUI_UNABORTWARNING"=""
+!define: "MUI_WELCOMEPAGE_TITLE"="Winamp Music Presence Setup"
+!define: "MUI_WELCOMEPAGE_TEXT"="Install, update or remove the unofficial Discord music status plug-in for Winamp.
+
+Close Winamp before continuing."
+!insertmacro: MUI_PAGE_WELCOME
+!insertmacro: end of MUI_PAGE_WELCOME
+!define: "MUI_DIRECTORYPAGE_TEXT_TOP"="Select the folder containing the 32-bit winamp.exe and its Plugins folder. Setup will check the installed plug-in version."
+!define: "MUI_PAGE_CUSTOMFUNCTION_LEAVE"="ValidateDirectory"
+!insertmacro: MUI_PAGE_DIRECTORY
+!insertmacro: end of MUI_PAGE_DIRECTORY
+!define: "MUI_PAGE_CUSTOMFUNCTION_PRE"="SkipRemovalLicense"
+!insertmacro: MUI_PAGE_LICENSE
+!insertmacro: end of MUI_PAGE_LICENSE
+!define: "MUI_PAGE_CUSTOMFUNCTION_SHOW"="ComponentMode"
+!insertmacro: MUI_PAGE_COMPONENTS
+!insertmacro: end of MUI_PAGE_COMPONENTS
+!insertmacro: MUI_PAGE_INSTFILES
+!insertmacro: end of MUI_PAGE_INSTFILES
+!define: "MUI_FINISHPAGE_TITLE"="Setup finished"
+!define: "MUI_FINISHPAGE_TEXT"="Review the installation details for any warnings."
+!insertmacro: MUI_PAGE_FINISH
+!insertmacro: end of MUI_PAGE_FINISH
+!insertmacro: MUI_UNPAGE_WELCOME
+!insertmacro: end of MUI_UNPAGE_WELCOME
+!define: "MUI_UNCONFIRMPAGE_TEXT_TOP"="Remove only Winamp Music Presence and its local data. Winamp and its other plug-ins will remain installed."
+!define: "MUI_UNCONFIRMPAGE_TEXT_LOCATION"="Selected Winamp installation:"
+!insertmacro: MUI_UNPAGE_CONFIRM
+!insertmacro: end of MUI_UNPAGE_CONFIRM
+!insertmacro: MUI_UNPAGE_COMPONENTS
+!insertmacro: end of MUI_UNPAGE_COMPONENTS
+!insertmacro: MUI_UNPAGE_INSTFILES
+!insertmacro: end of MUI_UNPAGE_INSTFILES
+!insertmacro: MUI_UNPAGE_FINISH
+!insertmacro: end of MUI_UNPAGE_FINISH
+!insertmacro: MUI_LANGUAGE
+!insertmacro: end of MUI_LANGUAGE
+Function: ".onInit"
+SetShellVarContext: current
+SetRegView: 32
+!insertmacro: ExtractHelper
+InitPluginsDir
+SetOutPath: "$PLUGINSDIR"
+File: "Maintenance.exe"->"Maintenance.exe" 165888 bytes
+!insertmacro: end of ExtractHelper
+ReadRegStr $RegisteredRoot HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\WinampRoot
+!insertmacro: _If
+!insertmacro: end of _If
+StrCpy $INSTDIR "$RegisteredRoot" () ()
+!insertmacro: _Else
+!insertmacro: end of _Else
+ReadRegStr $0 HKLM\Software\Microsoft\Windows\CurrentVersion\App Paths\winamp.exe\
+!insertmacro: _If
+!insertmacro: end of _If
+ReadRegStr $0 HKCU\Software\Microsoft\Windows\CurrentVersion\App Paths\winamp.exe\
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: GetParentCall
+!insertmacro: end of GetParentCall
+!insertmacro: _Else
+!insertmacro: end of _Else
+ReadRegStr $0 HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\Winamp\InstallLocation
+!insertmacro: _If
+!insertmacro: end of _If
+StrCpy $INSTDIR "$0" () ()
+!insertmacro: _ElseIf
+!insertmacro: end of _ElseIf
+!insertmacro: _If
+!insertmacro: end of _If
+StrCpy $INSTDIR "$LOCALAPPDATA\Programs\Winamp" () ()
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+FunctionEnd
+Section: "Winamp Music Presence (required)" ->(SEC_MAIN)
+SectionIn: [RO] 
+!insertmacro: RunOperation
+SectionGetFlags: 1->$0
+IntOp: $Optional=$0&1
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --reg-safe" (->$Result)
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _Or
+!insertmacro: end of _Or
+MessageBox: 16: "The setup data folder is not safe to use. No changes were made."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _If
+!insertmacro: end of _If
+MessageBox: 292: "Remove Winamp Music Presence and its local data, and also remove SongRec and its installation files? Winamp itself will remain installed." (on IDYES goto +3)
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _Else
+!insertmacro: end of _Else
+MessageBox: 292: "Remove Winamp Music Presence and its local data? Winamp itself will remain installed." (on IDYES goto +3)
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+DetailPrint: "Removing plug-in and its local data..."
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "SongRec removal also selected. Its own uninstaller may open."
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --uninstall "$INSTDIR" "$VersionArg" "$Optional"" (->$Result)
+!insertmacro: _Else
+!insertmacro: end of _Else
+DetailPrint: "Installing or updating the plug-in..."
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "Checking SongRec; downloading and verifying the official installer if needed. This may take a few minutes."
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --install "$INSTDIR" "$VersionArg" "$Optional"" (->$Result)
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _Or
+!insertmacro: end of _Or
+!insertmacro: _Or
+!insertmacro: end of _Or
+!insertmacro: _Or
+!insertmacro: end of _Or
+!insertmacro: _Or
+!insertmacro: end of _Or
+!insertmacro: _Or
+!insertmacro: end of _Or
+DetailPrint: "Operation incomplete (code $Result)."
+MessageBox: 16: "Setup could not complete the operation. Close Winamp, check folder permissions and try again. Some changes may already have been made."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _ElseIf
+!insertmacro: end of _ElseIf
+!insertmacro: _And
+!insertmacro: end of _And
+!insertmacro: _And
+!insertmacro: end of _And
+MessageBox: 16: "Unexpected maintenance result ($Result)."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: end of RunOperation
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: RemoveRegistration
+ReadRegStr $0 HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\WinampRoot
+!insertmacro: _If
+!insertmacro: end of _If
+ClearErrors: 
+Delete: "$LOCALAPPDATA\WinampMusicPresenceSetup\Uninstall.exe"
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "Uninstaller file could not be removed."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+RMDir: "$LOCALAPPDATA\WinampMusicPresenceSetup"
+ClearErrors: 
+DeleteRegKey: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "Installed Apps entry could not be removed."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: end of RemoveRegistration
+!insertmacro: _If
+!insertmacro: end of _If
+MessageBox: 48: "The plug-in was removed, but SongRec removal was cancelled or could not be verified. Use Windows Installed Apps if needed."
+SetErrorLevel: 1
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _Else
+!insertmacro: end of _Else
+!insertmacro: _If
+!insertmacro: end of _If
+MessageBox: 36: "SongRec could not be located automatically. Select its installed executable now?" (on IDNO goto no_browse)
+Plugin command: SelectFileDialog open  SongRec executable|songrec.exe|
+Pop: $0
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _And
+!insertmacro: end of _And
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --song-path "$INSTDIR" "$0"" (->$Result)
+!insertmacro: _If
+!insertmacro: end of _If
+StrCpy $Result "20" () ()
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "SongRec was not configured. Set its path in Winamp preferences later."
+MessageBox: 48: "The plug-in was installed, but optional SongRec setup or configuration was incomplete."
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+ClearErrors: 
+CreateDirectory: "$LOCALAPPDATA\WinampMusicPresenceSetup"
+WriteUninstaller: "$LOCALAPPDATA\WinampMusicPresenceSetup\Uninstall.exe"
+!insertmacro: _If
+!insertmacro: end of _If
+MessageBox: 16: "Plug-in installed, but the uninstaller could not be saved."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+ClearErrors: 
+WriteRegStr: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\DisplayName=Winamp Music Presence (Unofficial)
+WriteRegStr: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\DisplayVersion=2.12
+WriteRegStr: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\Publisher=Unofficial community project
+WriteRegStr: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\WinampRoot=$INSTDIR
+WriteRegStr: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\InstallLocation=$INSTDIR\Plugins
+WriteRegStr: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\UninstallString="$LOCALAPPDATA\WinampMusicPresenceSetup\Uninstall.exe"
+WriteRegDWORD: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\NoModify=1
+WriteRegDWORD: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\NoRepair=1
+WriteRegDWORD: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\EstimatedSize=350
+!insertmacro: _If
+!insertmacro: end of _If
+MessageBox: 16: "Plug-in installed, but Windows Installed Apps registration was incomplete."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+DetailPrint: "Winamp itself was not modified or uninstalled."
+SectionEnd
+Section: "Install SongRec (optional)" ->(SEC_SONG)
+SectionEnd
+Function: "un.onInit"
+SetShellVarContext: current
+SetRegView: 32
+!insertmacro: ExtractHelper
+InitPluginsDir
+SetOutPath: "$PLUGINSDIR"
+File: "Maintenance.exe"->"Maintenance.exe" 165888 bytes
+!insertmacro: end of ExtractHelper
+ReadRegStr $INSTDIR HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\WinampRoot
+!insertmacro: _If
+!insertmacro: end of _If
+MessageBox: 16: "No registered Winamp Music Presence installation was found."
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --probe "$INSTDIR"" (->$Version)
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _Or
+!insertmacro: end of _Or
+MessageBox: 16: "This uninstaller is only for plug-in version 2.12. Use the matching Setup for other versions."
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+IntFmt: $Version->$VersionArg (fmt:%03d)
+FunctionEnd
+Section: "un.Winamp Music Presence (required)" ->(UN_SEC_MAIN)
+SectionIn: [RO] 
+!insertmacro: RunOperation
+SectionGetFlags: 1->$0
+IntOp: $Optional=$0&1
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --reg-safe" (->$Result)
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _Or
+!insertmacro: end of _Or
+MessageBox: 16: "The setup data folder is not safe to use. No changes were made."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _If
+!insertmacro: end of _If
+MessageBox: 292: "Remove Winamp Music Presence and its local data, and also remove SongRec and its installation files? Winamp itself will remain installed." (on IDYES goto +3)
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _Else
+!insertmacro: end of _Else
+MessageBox: 292: "Remove Winamp Music Presence and its local data? Winamp itself will remain installed." (on IDYES goto +3)
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+DetailPrint: "Removing plug-in and its local data..."
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "SongRec removal also selected. Its own uninstaller may open."
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --uninstall "$INSTDIR" "$VersionArg" "$Optional"" (->$Result)
+!insertmacro: _Else
+!insertmacro: end of _Else
+DetailPrint: "Installing or updating the plug-in..."
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "Checking SongRec; downloading and verifying the official installer if needed. This may take a few minutes."
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --install "$INSTDIR" "$VersionArg" "$Optional"" (->$Result)
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _Or
+!insertmacro: end of _Or
+!insertmacro: _Or
+!insertmacro: end of _Or
+!insertmacro: _Or
+!insertmacro: end of _Or
+!insertmacro: _Or
+!insertmacro: end of _Or
+!insertmacro: _Or
+!insertmacro: end of _Or
+DetailPrint: "Operation incomplete (code $Result)."
+MessageBox: 16: "Setup could not complete the operation. Close Winamp, check folder permissions and try again. Some changes may already have been made."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _ElseIf
+!insertmacro: end of _ElseIf
+!insertmacro: _And
+!insertmacro: end of _And
+!insertmacro: _And
+!insertmacro: end of _And
+MessageBox: 16: "Unexpected maintenance result ($Result)."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: end of RunOperation
+!insertmacro: RemoveRegistration
+ReadRegStr $0 HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence\WinampRoot
+!insertmacro: _If
+!insertmacro: end of _If
+ClearErrors: 
+Delete: "$LOCALAPPDATA\WinampMusicPresenceSetup\Uninstall.exe"
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "Uninstaller file could not be removed."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+RMDir: "$LOCALAPPDATA\WinampMusicPresenceSetup"
+ClearErrors: 
+DeleteRegKey: HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\WinampMusicPresence
+!insertmacro: _If
+!insertmacro: end of _If
+DetailPrint: "Installed Apps entry could not be removed."
+SetErrorLevel: 1
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: end of RemoveRegistration
+!insertmacro: _If
+!insertmacro: end of _If
+MessageBox: 48: "The plug-in was removed, but SongRec removal was cancelled or could not be verified. Use Windows Installed Apps if needed."
+SetErrorLevel: 1
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+DetailPrint: "Winamp itself was not removed."
+SectionEnd
+Section: "un.Also uninstall SongRec" ->(UN_SEC_SONG)
+SectionEnd
+!insertmacro: MUI_FUNCTION_DESCRIPTION_BEGIN
+!insertmacro: end of MUI_FUNCTION_DESCRIPTION_BEGIN
+!insertmacro: MUI_DESCRIPTION_TEXT
+!insertmacro: end of MUI_DESCRIPTION_TEXT
+!insertmacro: MUI_DESCRIPTION_TEXT
+!insertmacro: end of MUI_DESCRIPTION_TEXT
+!insertmacro: MUI_FUNCTION_DESCRIPTION_END
+!insertmacro: end of MUI_FUNCTION_DESCRIPTION_END
+!insertmacro: MUI_UNFUNCTION_DESCRIPTION_BEGIN
+!insertmacro: end of MUI_UNFUNCTION_DESCRIPTION_BEGIN
+!insertmacro: MUI_DESCRIPTION_TEXT
+!insertmacro: end of MUI_DESCRIPTION_TEXT
+!insertmacro: MUI_DESCRIPTION_TEXT
+!insertmacro: end of MUI_DESCRIPTION_TEXT
+!insertmacro: MUI_UNFUNCTION_DESCRIPTION_END
+!insertmacro: end of MUI_UNFUNCTION_DESCRIPTION_END
+Function: "ValidateDirectory"
+GetFullPathName: $INSTDIR->$INSTDIR (-524347272)
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --probe "$INSTDIR"" (->$Version)
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _Or
+!insertmacro: end of _Or
+MessageBox: 16: "Select a valid 32-bit Winamp installation."
+Abort: ""
+!insertmacro: _ElseIf
+!insertmacro: end of _ElseIf
+!insertmacro: _Or
+!insertmacro: end of _Or
+MessageBox: 16: "An unknown, modified or newer plug-in is installed. Setup will not overwrite or remove it."
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _And
+!insertmacro: end of _And
+ClearErrors: 
+ExecWait: ""$PLUGINSDIR\Maintenance.exe" --probe "$RegisteredRoot"" (->$Probe)
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: _Or
+!insertmacro: end of _Or
+MessageBox: 16: "A different Winamp installation is already registered for this user. Select that installation first."
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+IntFmt: $Version->$VersionArg (fmt:%03d)
+!insertmacro: _If
+!insertmacro: end of _If
+SectionSetText: 0=Remove Winamp Music Presence and its data
+SectionSetText: 1=Also uninstall SongRec
+StrCpy $ModeText "Uninstall" () ()
+!insertmacro: _ElseIf
+!insertmacro: end of _ElseIf
+SectionSetText: 0=Winamp Music Presence (required)
+SectionSetText: 1=Install SongRec (optional)
+StrCpy $ModeText "Install" () ()
+!insertmacro: _Else
+!insertmacro: end of _Else
+SectionSetText: 0=Update Winamp Music Presence (keep settings)
+SectionSetText: 1=Install SongRec (optional)
+StrCpy $ModeText "Update" () ()
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+!insertmacro: UnselectSection
+Push: $0
+Push: $1
+StrCpy $1 "1" () ()
+SectionGetFlags: $1->$0
+IntOp: $0=$0&0xFFFFFFFE
+SectionSetFlags: $1=$0
+Pop: $1
+Pop: $0
+!insertmacro: end of UnselectSection
+FunctionEnd
+Function: "SkipRemovalLicense"
+!insertmacro: _If
+!insertmacro: end of _If
+Abort: ""
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+FunctionEnd
+Function: "ComponentMode"
+!insertmacro: _If
+!insertmacro: end of _If
+!insertmacro: MUI_HEADER_TEXT
+!insertmacro: end of MUI_HEADER_TEXT
+SendMessage:($HWNDPARENT,0x000C,0,STR:Winamp Music Presence Uninstall)
+!insertmacro: _ElseIf
+!insertmacro: end of _ElseIf
+!insertmacro: MUI_HEADER_TEXT
+!insertmacro: end of MUI_HEADER_TEXT
+SendMessage:($HWNDPARENT,0x000C,0,STR:Winamp Music Presence Update)
+!insertmacro: _Else
+!insertmacro: end of _Else
+!insertmacro: MUI_HEADER_TEXT
+!insertmacro: end of MUI_HEADER_TEXT
+SendMessage:($HWNDPARENT,0x000C,0,STR:Winamp Music Presence Setup)
+!insertmacro: _EndIf
+!insertmacro: end of _EndIf
+GetDlgItem: output=$0 dialog=$HWNDPARENT item=1
+SendMessage:($0,0x000C,0,STR:$ModeText)
+FunctionEnd
+
+Processed 1 file, writing output (x86-unicode):
+Adding plug-ins initializing function... Done!
+Processing pages... Done!
+Removing unused resources... Done!
+Generating language tables... Done!
+Generating uninstaller... Done!
+
+Output: "WinampMusicPresence-Setup-NSIS-v2.12.exe"
+Install: 6 pages (384 bytes), 2 sections (1 required) (8240 bytes), 628 instructions (17584 bytes), 284 strings (15474 bytes), 1 language table (334 bytes).
+Uninstall: 5 pages (384 bytes), 2 sections (1 required) (8240 bytes), 475 instructions (13300 bytes), 218 strings (9180 bytes), 1 language table (318 bytes).
+Datablock optimizer saved 26498 bytes (~5.4%).
+
+Using lzma (compress whole) compression.
+
+EXE header size:              118272 / 102400 bytes
+Install code:                          (38384 bytes)
+Install data:                          (235406 bytes)
+Uninstall code+data:                   (277096 bytes)
+Compressed data:              187715 / 550886 bytes
+CRC (0xC9838A6D):                  4 / 4 bytes
+
+Total size:                   305991 / 653290 bytes (46.8%)

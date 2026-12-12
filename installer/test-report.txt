@@ -1,0 +1,152 @@
+PE32 GUI; embedded manifest asInvoker; exact DLL payload verified.
+Imports:
+advapi32.dll RegCloseKey
+advapi32.dll RegDeleteKeyW
+advapi32.dll RegDeleteValueW
+advapi32.dll RegEnumKeyExW
+advapi32.dll RegOpenKeyExW
+advapi32.dll RegQueryValueExW
+bcrypt.dll BCryptCloseAlgorithmProvider
+bcrypt.dll BCryptCreateHash
+bcrypt.dll BCryptDestroyHash
+bcrypt.dll BCryptFinishHash
+bcrypt.dll BCryptGetProperty
+bcrypt.dll BCryptHashData
+bcrypt.dll BCryptOpenAlgorithmProvider
+kernel32.dll CloseHandle
+kernel32.dll CreateDirectoryW
+kernel32.dll CreateFileW
+kernel32.dll CreateToolhelp32Snapshot
+kernel32.dll DeleteFileW
+kernel32.dll ExitProcess
+kernel32.dll FindClose
+kernel32.dll FindFirstFileW
+kernel32.dll FindNextFileW
+kernel32.dll FlushFileBuffers
+kernel32.dll GetCommandLineW
+kernel32.dll GetCurrentProcess
+kernel32.dll GetDriveTypeW
+kernel32.dll GetEnvironmentVariableW
+kernel32.dll GetExitCodeProcess
+kernel32.dll GetFileAttributesW
+kernel32.dll GetLastError
+kernel32.dll GetLongPathNameW
+kernel32.dll GetModuleFileNameW
+kernel32.dll GetPrivateProfileStringW
+kernel32.dll GetTempFileNameW
+kernel32.dll GetTempPathW
+kernel32.dll IsWow64Process
+kernel32.dll LocalFree
+kernel32.dll MoveFileExW
+kernel32.dll MultiByteToWideChar
+kernel32.dll Process32FirstW
+kernel32.dll Process32NextW
+kernel32.dll ReadFile
+kernel32.dll RemoveDirectoryW
+kernel32.dll Sleep
+kernel32.dll WaitForSingleObject
+kernel32.dll WriteFile
+kernel32.dll WritePrivateProfileStringW
+ole32.dll CoInitializeEx
+ole32.dll CoUninitialize
+shell32.dll CommandLineToArgvW
+shell32.dll ShellExecuteExW
+user32.dll FindWindowW
+user32.dll PostMessageW
+winhttp.dll WinHttpCloseHandle
+winhttp.dll WinHttpConnect
+winhttp.dll WinHttpOpen
+winhttp.dll WinHttpOpenRequest
+winhttp.dll WinHttpQueryHeaders
+winhttp.dll WinHttpReadData
+winhttp.dll WinHttpReceiveResponse
+winhttp.dll WinHttpSendRequest
+winhttp.dll WinHttpSetOption
+winhttp.dll WinHttpSetTimeouts
+Built Maintenance.exe 165888 bytes
+PASS: native dialog template (16 controls)
+PASS: serialized privacy control wraps horizontally, scrolls vertically, retains full policy; SongRec wording
+PASS: local Winamp folder and x86 validation
+PASS: exact payload copy and running-Winamp protection
+PASS: failed atomic replacement cleans temporary file
+PASS: access-denied elevation path (simulated)
+PASS: unchecked SongRec option does not download or alter INI
+PASS: existing SongRec detection, path saved, original INI contents preserved
+PASS: existing SongRec-only preference preserved
+PASS: failed profile write does not replace existing INI
+PASS: optional download, two checksum checks, launch, detection, path configuration
+PASS: bad checksum before or after reopening blocks launch
+PASS: HTTP/download failure leaves installed plug-in usable
+PASS: unsuccessful or cancelled SongRec setup is not reported as success
+PASS: missing post-install executable requires user selection instead of inventing path
+PASS: all 23 known release fingerprints; unknown and newer versions blocked
+PASS: older version updates without removing settings or SongRec
+PASS: same-version uninstall removes plugin, cache, both INIs, log and VirtualStore copies; leaves SongRec unchecked
+PASS: optional official SongRec uninstaller runs and removal is checked
+PASS: cancelled SongRec removal is reported, not silently deleted
+PASS: active Winamp blocks destructive operations
+PASS: version changed after confirmation blocks operation
+PASS: protected plugin removal prompts elevation only for physical files
+PASS: AppData junction is not traversed or deleted
+PASS: known abandoned setup temporary files are cleaned without wildcard deletion
+PASS: actual wizard navigation, uninstall label, confirmation cancellation and unchecked default
+PASS: actual update wizard requires notice and never routes older version into uninstall
+PASS: full removal only targets explicitly allowed plugin files and directories, never Winamp or its uninstaller
+PASS: mistaken SongRec registration pointing at Winamp uninstall.exe is rejected
+PASS: SongRec folder nested in Winamp is refused
+PASS: SongRec directory containing the selected Winamp installation is refused
+PASS: aliases and other Winamp installation ancestors are refused
+PASS: NSIS bridge version parsing and selected-root validation
+PASS: NSIS fresh install bridge
+PASS: NSIS update bridge preserves configuration
+PASS: NSIS update/removal mode mismatch blocked
+PASS: NSIS plug-in-only removal bridge with exact deletion allowlist
+PASS: NSIS refuses misregistered Winamp uninstaller and reports incomplete optional removal
+PASS: NSIS rechecks installed version immediately before operation
+PASS: NSIS registration path rejects reparse points
+PASS: upstream recursive SongRec uninstall refused when Winamp executable is found in its tree
+PASS: SongRec tree containing a reparse point is refused
+PASS: nonstandard SongRec removal is refused for manual handling
+PASS: native dialog template (16 controls)
+PASS: serialized privacy control wraps horizontally, scrolls vertically, retains full policy; SongRec wording
+PASS: local Winamp folder and x86 validation
+PASS: exact payload copy and running-Winamp protection
+PASS: failed atomic replacement cleans temporary file
+PASS: access-denied elevation path (simulated)
+PASS: unchecked SongRec option does not download or alter INI
+PASS: existing SongRec detection, path saved, original INI contents preserved
+PASS: existing SongRec-only preference preserved
+PASS: failed profile write does not replace existing INI
+PASS: optional download, two checksum checks, launch, detection, path configuration
+PASS: bad checksum before or after reopening blocks launch
+PASS: HTTP/download failure leaves installed plug-in usable
+PASS: unsuccessful or cancelled SongRec setup is not reported as success
+PASS: missing post-install executable requires user selection instead of inventing path
+PASS: all 23 known release fingerprints; unknown and newer versions blocked
+PASS: older version updates without removing settings or SongRec
+PASS: same-version uninstall removes plugin, cache, both INIs, log and VirtualStore copies; leaves SongRec unchecked
+PASS: optional official SongRec uninstaller runs and removal is checked
+PASS: cancelled SongRec removal is reported, not silently deleted
+PASS: active Winamp blocks destructive operations
+PASS: version changed after confirmation blocks operation
+PASS: protected plugin removal prompts elevation only for physical files
+PASS: AppData junction is not traversed or deleted
+PASS: known abandoned setup temporary files are cleaned without wildcard deletion
+PASS: actual wizard navigation, uninstall label, confirmation cancellation and unchecked default
+PASS: actual update wizard requires notice and never routes older version into uninstall
+PASS: full removal only targets explicitly allowed plugin files and directories, never Winamp or its uninstaller
+PASS: mistaken SongRec registration pointing at Winamp uninstall.exe is rejected
+PASS: SongRec folder nested in Winamp is refused
+PASS: SongRec directory containing the selected Winamp installation is refused
+PASS: aliases and other Winamp installation ancestors are refused
+PASS: NSIS bridge version parsing and selected-root validation
+PASS: NSIS fresh install bridge
+PASS: NSIS update bridge preserves configuration
+PASS: NSIS update/removal mode mismatch blocked
+PASS: NSIS plug-in-only removal bridge with exact deletion allowlist
+PASS: NSIS refuses misregistered Winamp uninstaller and reports incomplete optional removal
+PASS: NSIS rechecks installed version immediately before operation
+PASS: NSIS registration path rejects reparse points
+PASS: upstream recursive SongRec uninstall refused when Winamp executable is found in its tree
+PASS: SongRec tree containing a reparse point is refused
+PASS: nonstandard SongRec removal is refused for manual handling
