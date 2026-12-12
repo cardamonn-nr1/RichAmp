@@ -98,7 +98,9 @@ Available pause modes:
 | Combined | Prioritizes SongRec recognition and artwork. Uses MusicBrainz and Deezer when recognition fails or artwork is unavailable. |
 | MusicBrainz + Deezer | Uses catalogue-based metadata and artwork lookup without audio fingerprinting. |
 
-Recognition accuracy and artwork availability depend on the selected providers and their catalogues. Remixes, samples and mislabeled tracks may produce incorrect matches.
+Recognition accuracy and artwork availability depend on the selected providers and their catalogues.
+
+**Audio fingerprinting is not infallible.** SongRec will occasionally misidentify tracks or fail to recognize them, even when the audio is correctly tagged. Incorrect matches can result in the wrong title, artist or artwork appearing in Discord. Remixes, samples, covers and less common recordings are particularly susceptible. If incorrect matches persist, select MusicBrainz only or MusicBrainz + Deezer to use metadata-based recognition instead.
 
 ### File details
 
