@@ -172,7 +172,5 @@ RichAmp is an independent, unofficial project developed with assistance from Cha
 
 ## About the project
 
-I started RichAmp to bring a more customizable Discord Rich Presence experience to Winamp. The project was developed iteratively with ChatGPT, with the goal of improving artwork retrieval, playback behavior and control over the information displayed in Discord.
-
-<!-- Personal background, development story and acknowledgements can be added here. -->
+This entire project has been programmed with chatgpt. the code is 100% chatpgt, however im the one that cam up with every single idea. if you dont like vibe coded apps, please, skip this one. but if you dont really care about what codes and just need a plugin that actually works, is easy to use and adds lots of customizability, please download and star this project. it WILL bw maintained and updated for as long as ideas come to me/you suggest new features to add. hope this helped at least someone as much as it helped me, and hope it will be used as much as i use it
 
